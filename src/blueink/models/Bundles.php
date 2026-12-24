@@ -229,16 +229,21 @@ class EnvelopeTemplateFieldValue
 {
     public ?string $key;
     public mixed $initial_value;
+    public ?string $document_key;
 
     public function __construct(array $params = [])
     {
         $this->key = $params['key'] ?? null;
         $this->initial_value = $params['initial_value'] ?? null;
+        $this->document_key = $params['document_key'] ?? null;
     }
 
-    public static function create(string $key, mixed $initial_value, ?array $additional_data = null): self
+    public static function create(string $key, mixed $initial_value, ?array $additional_data = null, ?string $document_key = null): self
     {
         $params = ['key' => $key, 'initial_value' => $initial_value];
+        if ($document_key !== null) {
+            $params['document_key'] = $document_key;
+        }
         $params = Helper::mergeAdditionalData($params, $additional_data);
 
         return new EnvelopeTemplateFieldValue($params);
