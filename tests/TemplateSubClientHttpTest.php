@@ -60,6 +60,17 @@ class TemplateSubClientHttpTest extends TestCase
         $this->assertSame(self::BASE . '/templates/tpl_1/', (string) $req->getUri());
     }
 
+    public function testValidateHitsTemplateValidatePath(): void
+    {
+        $built = $this->client([new Response(200, [], '[]')]);
+
+        $built['sub']->validate('tpl_1');
+
+        $req = $built['history'][0]['request'];
+        $this->assertSame('GET', $req->getMethod());
+        $this->assertSame(self::BASE . '/templates/tpl_1/validate/', (string) $req->getUri());
+    }
+
     public function testCreatePreparationSessionPostsAllowedTags(): void
     {
         $built = $this->client([new Response(201, [], '{"url":"https://app.example/prepare"}')]);

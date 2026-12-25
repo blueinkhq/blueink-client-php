@@ -128,6 +128,10 @@ class TemplateEndpoints
     {
         return "/templates/$template_id/";
     }
+    public static function validate(string $template_id)
+    {
+        return "/templates/$template_id/validate/";
+    }
     public static function createPreparationSession()
     {
         return '/templates/preparation_session/';

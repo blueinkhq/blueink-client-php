@@ -373,13 +373,13 @@ class BundleHelper
     /**
      * Append a field value to the previously configured envelope template.
      */
-    public function addEnvelopeTemplateFieldValue(string $key, mixed $initial_value, array $additional_data = []): void
+    public function addEnvelopeTemplateFieldValue(string $key, mixed $initial_value, array $additional_data = [], ?string $document_key = null): void
     {
         if ($this->envelope_template === null) {
             throw new \RuntimeException('No envelope template set. Call setEnvelopeTemplate() first.');
         }
 
-        $field_val = EnvelopeTemplateFieldValue::create($key, $initial_value, $additional_data);
+        $field_val = EnvelopeTemplateFieldValue::create($key, $initial_value, $additional_data, $document_key);
         $this->envelope_template->addFieldValue($field_val);
     }
 

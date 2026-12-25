@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-23
+
+Brings the PHP SDK to APIv2 2.24 feature equivalence (headline 2.24.0).
+
+### Added
+
+- `$client->templates->validate()` (`GET /templates/{id}/validate/`), returning
+  every validation message explaining why a Document Template cannot be used, or
+  an empty list when the template is valid (APIv2 2.24.0).
+- Optional `document_key` on `EnvelopeTemplateFieldValue` and
+  `BundleHelper::addEnvelopeTemplateFieldValue()` for envelope template
+  `field_values` (APIv2 2.24.0).
+
 ## [2.5.0] - 2026-10-27
 
 Brings the PHP SDK to APIv2 2.22 feature equivalence (headline 2.22.0, includes 2.21.0).

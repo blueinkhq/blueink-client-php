@@ -51,6 +51,16 @@ class TemplateSubClient extends SubClient
     }
 
     /**
+     * Validate a Document Template (GET). Returns every validation message
+     * explaining why the template cannot be used, or an empty list when the
+     * template is valid.
+     */
+    public function validate(string $template_id): NormalizedResponse
+    {
+        return $this->request->get($this->buildURL(TemplateEndpoints::validate($template_id)));
+    }
+
+    /**
      * Create an embedded Document Template preparation session.
      *
      * Pass `allowed_data_flow_tags` as exact tag names or namespace-prefix
